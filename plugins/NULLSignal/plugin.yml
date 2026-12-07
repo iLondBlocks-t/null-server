@@ -1,0 +1,16 @@
+name: NULLSignal
+version: 0.1.0
+api: [2.0.0]
+main: nullsignal\Main
+depend: [NULLCore]
+description: "The SIGNAL LOST event: system messages, darkness, passages, objectives, auto-resolve."
+author: NULL Project
+load: STARTUP
+commands:
+  signal:
+    description: "Force SIGNAL LOST on/off (testing)"
+    usage: "/signal <start|stop>"
+    permission: nullsignal.control
+permissions:
+  nullsignal.control:
+    default: op

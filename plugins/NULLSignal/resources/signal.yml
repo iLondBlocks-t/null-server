@@ -1,0 +1,41 @@
+# NULLSignal content. Edit freely; no PHP changes needed.
+
+# Auto-trigger: rolled once per minute while at least min_players are online.
+auto:
+  enabled: true
+  chance: 0.02
+  min_players: 1
+  cooldown_minutes: 240
+
+duration_seconds: 180
+clue_interval_seconds: 45
+
+messages:
+  start:
+    - "§8§m                                            "
+    - "§c§lSIGNAL LOST"
+    - "§8Connection to the outside is gone. NULL is all there is now."
+    - "§7Stay inside. Do not go looking for the door."
+    - "§8§m                                            "
+  clues:
+    - "§8Something moved through the vents. Everyone heard it."
+    - "§7The facility is listening back."
+    - "§8Do not answer if it calls your name."
+  resolve:
+    - "§8§m                                            "
+    - "§aSIGNAL RESTORED"
+    - "§7The hum returns. Whatever it was, it left with the dark."
+    - "§8§m                                            "
+
+# Lighting fallback: world time forced to deep night during the event, restored after.
+night_time: 18000
+
+# Passages swapped for the event duration, then restored. Optional.
+# block ids: 0 air, 101 iron bars, 49 obsidian, 20 glass
+passages:
+  - {world: world, x: 0, y: 64, z: 0, normal: 0, event: 101}
+
+rewards:
+  xp: 30
+  discovery: signal-lost-survivor
+  announce: "§8Signal: §f{name} §7survived the §cdark§8."
