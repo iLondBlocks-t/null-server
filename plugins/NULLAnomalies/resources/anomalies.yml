@@ -1,0 +1,51 @@
+# NULLAnomalies content. Edit freely; no PHP changes needed.
+# Trigger types:
+#   random:      {chance: 0.15} rolled once per minute while eligible
+#   schedule:    {every_minutes: 45}
+#   conditional: {state: some.world.state}  eligible once that world state exists
+# Optional fields:
+#   weight:   rarity weight vs other eligible events (default 10; 1 = rare)
+#   cooldown_minutes: minimum gap between firings of THIS event (default 20)
+#   duration_seconds: temporary event; end lines fire after this
+#   lines:    broadcast at start ({name} = a random online player)
+#   end_lines: broadcast when a temporary event ends
+#   xp:       awarded to every online player
+#   discovery: journal entry granted to every online player
+#   set_state: world-state key set while active (removed on end)
+
+events:
+  hum:
+    trigger: {type: random, chance: 0.20}
+    weight: 10
+    cooldown_minutes: 15
+    lines:
+      - "§8The walls hum for a moment. Then stop."
+    xp: 2
+
+  flicker:
+    trigger: {type: schedule, every_minutes: 40}
+    weight: 10
+    cooldown_minutes: 30
+    duration_seconds: 45
+    set_state: lights.unstable
+    lines:
+      - "§7The lights flicker. §8Something is drawing power."
+    end_lines:
+      - "§8The lights steady. Whatever it was, it is done feeding."
+    xp: 3
+
+  echo-of-origin:
+    trigger: {type: conditional, state: atrium.reached}
+    weight: 3
+    cooldown_minutes: 60
+    lines:
+      - "§8The atrium remembers footsteps that are not yours."
+    xp: 5
+
+  the-visitor:
+    trigger: {type: random, chance: 0.05}
+    weight: 1
+    cooldown_minutes: 120
+    lines:
+      - "§7For a second, everyone hears breathing. §8Close. Wrong. Gone."
+    xp: 15

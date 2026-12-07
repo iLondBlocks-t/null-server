@@ -1,0 +1,8 @@
+name: NULLAnomalies
+version: 0.1.0
+api: [2.0.0]
+main: nullanomalies\Main
+depend: [NULLCore]
+description: "Dynamic anomaly events: random, scheduled, conditional, cooldowns, rewards, history."
+author: NULL Project
+load: STARTUP
