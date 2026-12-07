@@ -2,6 +2,6 @@ name: NULLCore
 version: 0.1.0
 api: [2.0.0]
 main: nullcore\Main
-description: Foundation of the NULL ecosystem: config, storage, player profiles, events bus, logging.
+description: "Foundation of the NULL ecosystem: config, storage, player profiles, events bus, logging."
 author: NULL Project
 load: STARTUP
