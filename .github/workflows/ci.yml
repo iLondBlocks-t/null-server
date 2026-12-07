@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+      - name: PHP lint (all .php files)
+        run: |
+          n=0; bad=0
+          while IFS= read -r f; do n=$((n+1)); php -l "$f" >/dev/null || { echo "LINT FAIL: $f"; php -l "$f"; bad=1; }; done < <(find . -name '*.php' -not -path './.git/*')
+          echo "linted $n files"; exit $bad
+  genisys-boot-smoke:
+    # best effort: Genisys 0.14.3 targets PHP 7.0 with pthreads; this job may fail on newer PHP
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: sockets, curl, mbstring, json
+      - name: Fetch Genisys 0.14.3 source
+        run: git clone --depth 1 --branch 0.14.3 https://gitlab.com/itxtech/genisys.git genisys
+      - name: Boot headless for 40 s
+        run: |
+          cd genisys
+          ls
+          timeout 40 php src/pocketmine/PocketMine.php --no-wizard --disable-ansi 2>&1 | tee ../boot.log || true
+          grep -iE "Done|Genisys|PocketMine" ../boot.log | head -20
+          grep -q "Done" ../boot.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-log
+          path: boot.log
