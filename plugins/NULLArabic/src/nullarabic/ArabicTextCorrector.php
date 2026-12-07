@@ -150,6 +150,28 @@ class ArabicTextCorrector {
         ) ?? $text;
     }
 
+    /**
+     * Fallback for clients whose font lacks presentation-form glyphs:
+     * flip visual order only (letters stay isolated but read correctly).
+     */
+    public function reverseOnly(string $text): string {
+        if (!preg_match(self::ARABIC_WORD_REGEX, $text)) {
+            return $text;
+        }
+        return preg_replace_callback(
+            self::ARABIC_WORD_REGEX,
+            function (array $matches): string {
+                $chars = preg_split('//u', $matches[0], -1, PREG_SPLIT_NO_EMPTY);
+                $out = '';
+                for ($i = count($chars) - 1; $i >= 0; $i--) {
+                    $out .= $chars[$i];
+                }
+                return $out;
+            },
+            $text
+        ) ?? $text;
+    }
+
     private function correctArabicPhrase(string $text): string {
         foreach ($this->rules as $rule) {
             $text = preg_replace("/" . $rule->regex . "/u", $rule->replacerchar, $text) ?? $text;

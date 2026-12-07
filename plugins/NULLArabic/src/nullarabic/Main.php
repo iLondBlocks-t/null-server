@@ -18,11 +18,16 @@ class Main extends PluginBase implements Listener {
 
     /** @var ArabicTextCorrector */
     private $corrector;
+    /** @var string "presentation" (joined glyphs) or "reverse" (fallback: order only) */
+    private $mode = "presentation";
     /** @var Main|null */
     private static $instance;
 
     public function onEnable() {
         $this->corrector = new ArabicTextCorrector();
+        $this->saveDefaultConfig();
+        $mode = strtolower((string) $this->getConfig()->get("mode", "presentation"));
+        $this->mode = $mode === "reverse" ? "reverse" : "presentation";
         self::$instance = $this;
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
         $this->getLogger()->info("NULLArabic enabled");
@@ -35,13 +40,16 @@ class Main extends PluginBase implements Listener {
     /** Shape Arabic text for the 0.14.3 renderer. Static API for other plugins. */
     public static function shape($text) {
         if (self::$instance === null) return $text;
+        if (self::$instance->mode === "reverse") {
+            return self::$instance->corrector->reverseOnly((string) $text);
+        }
         return self::$instance->corrector->correctArabicText((string) $text);
     }
 
     /** @eventHandler priority=HIGH */
     public function onChat(PlayerChatEvent $ev) {
         $msg = $ev->getMessage();
-        $fixed = $this->corrector->correctArabicText($msg);
+        $fixed = self::shape($msg);
         if ($fixed !== $msg) $ev->setMessage($fixed);
     }
 
@@ -49,7 +57,7 @@ class Main extends PluginBase implements Listener {
     public function onSign(SignChangeEvent $ev) {
         for ($i = 0; $i < 4; $i++) {
             $line = $ev->getLine($i);
-            $fixed = $this->corrector->correctArabicText($line);
+            $fixed = self::shape($line);
             if ($fixed !== $line) $ev->setLine($i, $fixed);
         }
     }
