@@ -1,0 +1,17 @@
+name: NULLJournal
+version: 0.1.0
+api: [2.0.0]
+main: nulljournal\Main
+depend: [NULLCore, NULLIdentity]
+description: "In-game discovery journal: clues, categories, hidden entries, secret achievements."
+author: NULL Project
+load: STARTUP
+commands:
+  journal:
+    description: "Open your discovery journal"
+    usage: "/journal [category]"
+    aliases: [j]
+    permission: nulljournal.journal
+permissions:
+  nulljournal.journal:
+    default: true

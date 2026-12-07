@@ -1,0 +1,54 @@
+# NULLJournal content. Edit freely; no PHP changes needed.
+# Triggers supported on PE 0.14.3 via legacy events only:
+#   interact-block: player taps a block at exact coordinates {world, x, y, z}
+#   chat-phrase:    player says a phrase in chat (case-insensitive substring)
+# Rewards: xp is awarded through NULLIdentity.
+
+categories:
+  origin:
+    title: "Origin"
+    hint: "How it all began."
+  facility:
+    title: "The Facility"
+    hint: "Rooms remember their purpose."
+  signal:
+    title: "Signal"
+    hint: "Something is still broadcasting."
+
+entries:
+  arrival-note:
+    title: "Arrival Note"
+    category: origin
+    hidden: false
+    hint: "Left near the entrance for whoever comes next."
+    trigger: {type: chat-phrase, phrase: "null"}
+    text: "§7A torn page: §8\"If you can read this, the facility accepted you. Do not trust the quiet.\""
+    xp: 5
+  first-door:
+    title: "The First Door"
+    category: facility
+    hidden: false
+    hint: "The entrance console still hums."
+    trigger: {type: interact-block, world: world, x: 0, y: 64, z: 0}
+    text: "§7The console flickers: §8\"SUBJECT LOGGED. WELCOME BACK, OR WELCOME FOR THE FIRST TIME.\""
+    xp: 5
+  whisper:
+    title: "A Whisper"
+    category: signal
+    hidden: true
+    hint: "???"
+    trigger: {type: chat-phrase, phrase: "is anyone there"}
+    text: "§8Something answered. You are not sure it used words."
+    xp: 10
+
+achievements:
+  origin-complete:
+    title: "§dRoot Access"
+    condition: {category: origin, count: 1}
+    announce: "§8Journal: §f{name} §7uncovered the facility's §dorigin§7."
+    xp: 15
+  signal-complete:
+    title: "§dHeard"
+    condition: {category: signal, count: 1}
+    announce: "§8Journal: §f{name} §7was §dheard§7. §8The signal knows."
+    xp: 25
