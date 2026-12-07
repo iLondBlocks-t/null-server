@@ -1,0 +1,39 @@
+# NULLPuzzles content. Edit freely; no PHP changes needed.
+# Step types (legacy events only):
+#   tap:   tap block at {world, x, y, z}
+#   stand: stand on block at {world, x, y, z} (pressure plates, hidden switches)
+# Step options:
+#   players: N   N distinct players must satisfy this step within the window (default 1)
+#   window_seconds: S   step must follow the previous one within S seconds
+# Puzzle options:
+#   reset_on_wrong: reset the attempt if a step belongs to this puzzle but is hit out of order
+#   gate: blocks swapped when solved; open_seconds: 0 = stay open
+#   rewards: xp, discovery, announce ({name})
+
+puzzles:
+  three-switches:
+    title: "Three Switches"
+    reset_on_wrong: true
+    steps:
+      - {type: tap, world: world, x: 10, y: 64, z: 10}
+      - {type: tap, world: world, x: 12, y: 64, z: 10}
+      - {type: tap, world: world, x: 14, y: 64, z: 10}
+    gate:
+      blocks:
+        - {world: world, x: 12, y: 64, z: 14, closed: 49, open: 0}
+      open_seconds: 30
+    rewards:
+      xp: 25
+      announce: "§8Puzzle: §f{name} §7solved §dthree switches§8. A gate grinds open."
+
+  twin-plates:
+    title: "Twin Plates"
+    steps:
+      - {type: stand, world: world, x: 20, y: 63, z: 20, players: 2, window_seconds: 5}
+    gate:
+      blocks:
+        - {world: world, x: 20, y: 64, z: 24, closed: 49, open: 0}
+      open_seconds: 20
+    rewards:
+      xp: 20
+      announce: "§8Puzzle: two stood as one. §dTwin plates§8 solved."

@@ -1,0 +1,16 @@
+name: NULLPuzzles
+version: 0.1.0
+api: [2.0.0]
+main: nullpuzzles\Main
+depend: [NULLCore]
+description: "Reusable puzzle engine: sequences, switches, timed and multi-player steps, gates."
+author: NULL Project
+load: STARTUP
+commands:
+  puzzle:
+    description: "Show puzzle status"
+    usage: "/puzzle [id]"
+    permission: nullpuzzles.puzzle
+permissions:
+  nullpuzzles.puzzle:
+    default: true
