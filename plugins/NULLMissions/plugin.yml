@@ -1,0 +1,17 @@
+name: NULLMissions
+version: 0.1.0
+api: [2.0.0]
+main: nullmissions\Main
+depend: [NULLCore, NULLIdentity]
+description: "Mission system: exploration, collection, multi-stage, cooperative, daily rotation, rewards."
+author: NULL Project
+load: STARTUP
+commands:
+  missions:
+    description: "List missions and your progress"
+    usage: "/missions"
+    aliases: [mission, m]
+    permission: nullmissions.missions
+permissions:
+  nullmissions.missions:
+    default: true

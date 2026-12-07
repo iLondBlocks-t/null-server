@@ -1,0 +1,45 @@
+# NULLMissions content. Edit freely; no PHP changes needed.
+# Objective types (legacy 0.14.3 events only):
+#   interact-block: tap a block at {world, x, y, z}
+#   chat-phrase:    say {phrase} in chat
+#   collect:        hold {item} x {count} in inventory (checked every 20s)
+#   wait:           stay online {seconds} after the stage starts
+# Stage fields: text shown when the stage begins.
+# Mission fields:
+#   coop:  progress is shared server-wide; everyone online is credited
+#   daily: completion resets at 00:00 UTC
+#   rewards: xp (identity), discovery (journal entry id), announce (broadcast, {name})
+
+missions:
+  first-signal:
+    title: "First Signal"
+    intro: "§7NULL noticed you. It wants to know if you can listen."
+    stages:
+      - objective: {type: chat-phrase, phrase: "null"}
+        text: "§7Say its name in chat."
+      - objective: {type: wait, seconds: 60}
+        text: "§7Good. Now stay. §8Sixty seconds. Don't log out."
+    rewards:
+      xp: 20
+      announce: "§8Missions: §f{name} §7answered the §dfirst signal§7."
+
+  supply-run:
+    title: "Supply Run"
+    intro: "§7The facility ran on wood and stone. Prove you can provide."
+    coop: true
+    stages:
+      - objective: {type: collect, item: 17, count: 8}
+        text: "§7Together, hold §f8 wood§7. Anyone's hands count."
+    rewards:
+      xp: 25
+      announce: "§8Missions: the group completed §dsupply run§8."
+
+  daily-check:
+    title: "Daily Attendance"
+    intro: "§7NULL counts who shows up."
+    daily: true
+    stages:
+      - objective: {type: wait, seconds: 30}
+        text: "§7Remain inside for §f30 seconds§7."
+    rewards:
+      xp: 10
