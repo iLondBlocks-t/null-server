@@ -1,0 +1,32 @@
+# NULLWorld content. Edit freely; no PHP changes needed.
+# Regions are axis-aligned boxes: min/max corners in a world.
+# Flags:
+#   safe:       no damage inside (players AND fall damage)
+#   restricted: players without nullworld.bypass are ejected to spawn
+#   enter_msg / exit_msg: chat text on crossing the boundary ({name}, {region})
+#   state:      a persistent world-state key set in NULLCore when first entered
+
+regions:
+  atrium:
+    world: world
+    min: [40, 60, 40]
+    max: [60, 80, 60]
+    safe: true
+    enter_msg: "§7Atrium. §8Damage does not reach here."
+    exit_msg: "§8You leave the atrium. Watch yourself."
+    state: atrium.reached
+
+  deep-storage:
+    world: world
+    min: [-20, 40, -20]
+    max: [-5, 60, -5]
+    restricted: true
+    enter_msg: "§8Access denied. NULL is not ready to show you this."
+
+warps:
+  spawn:
+    world: world
+    pos: [128, 64, 128]
+  atrium:
+    world: world
+    pos: [50, 64, 50]

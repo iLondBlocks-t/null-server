@@ -1,0 +1,24 @@
+name: NULLWorld
+version: 0.1.0
+api: [2.0.0]
+main: nullworld\Main
+depend: [NULLCore]
+description: "World and region management: regions, safe zones, restricted areas, triggers, warps."
+author: NULL Project
+load: STARTUP
+commands:
+  region:
+    description: "Show the region you are in"
+    usage: "/region"
+    permission: nullworld.region
+  warp:
+    description: "Travel to a known point"
+    usage: "/warp <name>"
+    permission: nullworld.warp
+permissions:
+  nullworld.region:
+    default: true
+  nullworld.warp:
+    default: true
+  nullworld.bypass:
+    default: op
