@@ -211,6 +211,14 @@ class Main extends PluginBase implements Listener {
         $stmt->execute();
     }
 
+    /** @return array|null players row (name, uuid, first_join, last_seen) for modules */
+    public function getPlayerRow($name) {
+        $stmt = $this->db->prepare("SELECT name, uuid, first_join, last_seen FROM players WHERE name = :n");
+        $stmt->bindValue(":n", $name, \SQLITE3_TEXT);
+        $row = $stmt->execute()->fetchArray(\SQLITE3_ASSOC);
+        return $row === false ? null : $row;
+    }
+
     /** @return Main|null */
     public static function api(\pocketmine\Server $server) {
         $p = $server->getPluginManager()->getPlugin("NULLCore");

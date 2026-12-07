@@ -1,0 +1,24 @@
+# NULLIdentity configuration. All messages support {name}, {last}, {sessions}, {level}, {xp}.
+# Colors use section-sign codes. Keep the palette dark: 8 gray, 7 light gray, f white, d purple accent.
+
+welcome:
+  # Staged first-join messages. delay is in seconds after first join.
+  first_join:
+    - {delay: 0,  text: "§8§m                                            "}
+    - {delay: 0,  text: "§7Signal acquired. §fWelcome to §8NULL§7, §f{name}§7."}
+    - {delay: 6,  text: "§7You are standing inside an abandoned research facility."}
+    - {delay: 6,  text: "§7It remembers everyone who walks in. §8It is remembering you now."}
+    - {delay: 14, text: "§7Walk. Look. Touch things. §fYour first discovery is already nearby."}
+    - {delay: 24, text: "§7Check your progress any time with §f/profile§7. The rest, you will find."}
+    - {delay: 24, text: "§8§m                                            "}
+  returning: "§7Welcome back, §f{name}§7. Last seen §8{last}§7 ago. §8(visit #{sessions})"
+  returning_same_day: "§7Welcome back, §f{name}§7. §8NULL kept your place."
+
+progression:
+  # xp thresholds per level, cumulative
+  levels: [0, 10, 30, 70, 150, 300, 600, 1000]
+
+seen:
+  online: "§f{name} §7is here right now."
+  offline: "§f{name} §7was last seen §8{last}§7 ago."
+  never: "§8NULL has no record of §f{name}§8."

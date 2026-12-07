@@ -1,0 +1,22 @@
+name: NULLIdentity
+version: 0.1.0
+api: [2.0.0]
+main: nullidentity\Main
+depend: [NULLCore]
+description: "Persistent player identity: first-join experience, last-seen, progression, welcome messages."
+author: NULL Project
+load: STARTUP
+commands:
+  seen:
+    description: "Check when a player was last seen"
+    usage: "/seen <player>"
+    permission: nullidentity.seen
+  profile:
+    description: "Show a player's NULL profile"
+    usage: "/profile [player]"
+    permission: nullidentity.profile
+permissions:
+  nullidentity.seen:
+    default: true
+  nullidentity.profile:
+    default: true
