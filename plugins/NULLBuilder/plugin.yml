@@ -1,0 +1,16 @@
+name: NULLBuilder
+version: 0.1.0
+api: [2.0.0]
+main: nullbuilder\Main
+depend: [NULLCore]
+description: "Pastes converted structures into the world in safe batches."
+author: NULL Project
+load: STARTUP
+commands:
+  nullbuild:
+    description: "Paste converted structures"
+    usage: "/nullbuild <paste|status|cancel> ..."
+    permission: nullbuilder.build
+permissions:
+  nullbuilder.build:
+    default: op
