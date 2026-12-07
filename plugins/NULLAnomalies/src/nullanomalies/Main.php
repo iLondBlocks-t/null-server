@@ -70,7 +70,8 @@ class Main extends PluginBase {
                 case "conditional":
                     $state = isset($t["state"]) ? (string) $t["state"] : "";
                     if ($state === "") continue 2;
-                    if ($this->core->kvGet("world", "_server", $state, null) === null) continue 2;
+                    $sv = $this->core->kvGet("world", "_server", $state, null);
+                    if ($sv === null || $sv === "" || $sv === "0") continue 2;
                     if ($last > 0) continue 2; // conditional events fire once ever unless cooldown elapsed above
                     break;
                 default:
