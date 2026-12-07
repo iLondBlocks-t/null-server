@@ -1,0 +1,6 @@
+# Shaping mode:
+#   presentation - joined glyphs via Arabic presentation forms (default; needs
+#                  client font support for FB50-FEFF)
+#   reverse      - fallback: correct visual order only, letters stay isolated.
+#                  Use if "presentation" shows boxes on PE 0.14.3.
+mode: presentation
