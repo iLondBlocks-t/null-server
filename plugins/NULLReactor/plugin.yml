@@ -1,0 +1,16 @@
+name: NULLReactor
+version: 0.1.0
+api: [2.0.0]
+main: nullreactor\Main
+depend: [NULLCore]
+description: "Collective reactor progression: shared systems, objectives, area unlocks."
+author: NULL Project
+load: STARTUP
+commands:
+  reactor:
+    description: "Show reactor status"
+    usage: "/reactor"
+    permission: nullreactor.reactor
+permissions:
+  nullreactor.reactor:
+    default: true

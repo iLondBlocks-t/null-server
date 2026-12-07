@@ -21,7 +21,8 @@ regions:
     min: [-20, 40, -20]
     max: [-5, 60, -5]
     restricted: true
-    enter_msg: "§8Access denied. NULL is not ready to show you this."
+    requires_state: reactor.power.online
+    enter_msg: "§8Access denied. The deep storage doors need main power."
 
 warps:
   spawn:

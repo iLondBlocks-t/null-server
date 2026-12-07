@@ -1,0 +1,29 @@
+# NULLReactor content. Edit freely; no PHP changes needed.
+# Progress is server-shared and survives restarts.
+# Objective types: collect {item, count} (sums all online inventories every 20s),
+#                  tap {world, x, y, z}, wait {seconds} (global, never resets).
+# stage fields: text broadcast when the stage starts, unlock sets a world state.
+# system fields: unlock on completion, announce ({name} = who completed it).
+
+systems:
+  power:
+    title: "Main Power"
+    stages:
+      - objective: {type: collect, item: 331, count: 16}
+        text: "§7Reactor: feed §f16 redstone§7 into the grid. Anyone's hands count."
+        unlock: reactor.power.stage1
+      - objective: {type: tap, world: world, x: 30, y: 64, z: 30}
+        text: "§7Reactor: someone must throw the §fmain breaker§8."
+        unlock: reactor.power.stage2
+    unlock: reactor.power.online
+    announce: "§8Reactor: §dMAIN POWER ONLINE§8. §7Deep storage unlocks."
+    xp: 40
+
+  coolant:
+    title: "Coolant Loop"
+    stages:
+      - objective: {type: collect, item: 326, count: 4}
+        text: "§7Reactor: bring §f4 water buckets§7 for the loop."
+    unlock: reactor.coolant.online
+    announce: "§8Reactor: §dcoolant loop stable§8."
+    xp: 25

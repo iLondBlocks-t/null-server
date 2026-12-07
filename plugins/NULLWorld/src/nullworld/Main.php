@@ -84,7 +84,12 @@ class Main extends PluginBase implements Listener {
             }
             if ($new !== null) {
                 $r = $hit[1];
-                if (!empty($r["restricted"]) && !$p->hasPermission("nullworld.bypass")) {
+                $locked = !empty($r["restricted"]);
+                if ($locked && isset($r["requires_state"])) {
+                    $sv = $this->core->kvGet("world", "_server", (string) $r["requires_state"], null);
+                    if ($sv !== null && $sv !== "" && $sv !== "0") $locked = false; // unlocked by progression
+                }
+                if ($locked && !$p->hasPermission("nullworld.bypass")) {
                     if (isset($r["enter_msg"])) $p->sendMessage(str_replace(["{name}", "{region}"], [$name, $new], (string) $r["enter_msg"]));
                     $this->eject($p);
                     $this->core->logEvent("world.denied", $name, $new);
