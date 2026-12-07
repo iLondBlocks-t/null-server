@@ -1,0 +1,23 @@
+name: NULLEconomy
+version: 0.1.0
+api: [2.0.0]
+main: nulleconomy\Main
+depend: [NULLCore]
+description: "Non-pay-to-win economy: credits from play, transactions, caps, persistent balances."
+author: NULL Project
+load: STARTUP
+commands:
+  balance:
+    description: "Show your credit balance"
+    usage: "/balance [player]"
+    aliases: [bal, credits]
+    permission: nulleconomy.balance
+  pay:
+    description: "Transfer credits to a player"
+    usage: "/pay <player> <amount>"
+    permission: nulleconomy.pay
+permissions:
+  nulleconomy.balance:
+    default: true
+  nulleconomy.pay:
+    default: true

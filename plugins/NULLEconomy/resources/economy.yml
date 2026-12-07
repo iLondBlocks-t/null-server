@@ -1,0 +1,24 @@
+# NULLEconomy configuration. Credits are earned by playing; nothing is sold.
+
+# Credits awarded when NULLIdentity grants xp with a reason of "<source>:<detail>".
+# daily_cap is the max credits one player can earn from that source per UTC day (0 = no cap).
+sources:
+  discovery:   {credits: 5,  daily_cap: 40}
+  mission:     {credits: 10, daily_cap: 50}
+  anomaly:     {credits: 2,  daily_cap: 10}
+  puzzle:      {credits: 8,  daily_cap: 30}
+  reactor:     {credits: 15, daily_cap: 45}
+  signal-lost: {credits: 20, daily_cap: 20}
+  default:     {credits: 1,  daily_cap: 20}
+
+# Hard daily ceiling across all sources combined, per player.
+daily_total_cap: 120
+
+messages:
+  earned: "§8+{amount} credits §7({source})"
+  balance: "§7Credits: §f{balance}"
+  balance_other: "§f{name} §7holds §f{balance} §7credits."
+  paid: "§7You sent §f{amount} §7credits to §f{target}§7."
+  received: "§f{from} §7sent you §f{amount} §7credits."
+  poor: "§8Not enough credits."
+  offline: "§8That player is not here."
