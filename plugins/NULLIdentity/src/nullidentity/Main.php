@@ -183,6 +183,9 @@ class Main extends PluginBase {
     }
 
     private function fill($text, $name, array $extra = []) {
+        if (class_exists("\\nulllang\\Main")) {
+            $text = \nulllang\Main::t("NULLIdentity", $name, $text);
+        }
         $data = $this->core->getPlayerData($name);
         $data = $this->withDefaults($data);
         $repl = array_merge([

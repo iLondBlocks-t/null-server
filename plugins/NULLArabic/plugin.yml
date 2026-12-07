@@ -1,0 +1,7 @@
+name: NULLArabic
+version: 0.1.0
+api: [2.0.0]
+main: nullarabic\Main
+description: "Fixes Arabic rendering on PE 0.14.3: contextual shaping + visual order for chat, signs and plugin text."
+author: NULL Project
+load: STARTUP

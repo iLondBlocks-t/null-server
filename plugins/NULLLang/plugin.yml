@@ -1,0 +1,16 @@
+name: NULLLang
+version: 0.1.0
+api: [2.0.0]
+main: nulllang\Main
+depend: [NULLCore, NULLArabic]
+description: "Per-player language: /lang en|ar, all NULL plugin text translated, Arabic shaped for 0.14.3."
+author: NULL Project
+load: STARTUP
+commands:
+  lang:
+    description: "Choose your language / اختر لغتك"
+    usage: "/lang <en|ar>"
+    permission: nulllang.lang
+permissions:
+  nulllang.lang:
+    default: true

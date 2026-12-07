@@ -86,10 +86,12 @@ class Main extends PluginBase implements Listener {
         $cat = isset($entry["category"]) ? (string) $entry["category"] : "";
         $catTitle = $cat !== "" && isset($this->book["categories"][$cat]["title"])
             ? (string) $this->book["categories"][$cat]["title"] : $cat;
-        $p->sendMessage("§8§m------§r §8journal updated§r §8§m------");
-        $p->sendMessage("§7New entry §8[" . $catTitle . "]§7: §f" . (isset($entry["title"]) ? $entry["title"] : $id));
+        $catTitle = \nulllang\Main::t("NULLJournal", $name, $catTitle);
+        $p->sendMessage(\nulllang\Main::t("NULLJournal", $name, "§8§m------§r §8journal updated§r §8§m------"));
+        $entryTitle = \nulllang\Main::t("NULLJournal", $name, (string) (isset($entry["title"]) ? $entry["title"] : $id));
+        $p->sendMessage("§7New entry §8[" . $catTitle . "]§7: §f" . $entryTitle);
         $text = isset($entry["text"]) ? (string) $entry["text"] : "";
-        if ($text !== "") $p->sendMessage($text);
+        if ($text !== "") $p->sendMessage(\nulllang\Main::t("NULLJournal", $name, $text));
         $this->core->emit("identity.discovery", [$name, $id]);
         $xp = isset($entry["xp"]) ? (int) $entry["xp"] : 0;
         if ($xp > 0) $this->core->emit("identity.xp", [$name, $xp, "journal:" . $id]);
