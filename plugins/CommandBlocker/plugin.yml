@@ -1,0 +1,6 @@
+name: CommandBlocker
+main: commandblocker\Main
+version: 1.2.0
+api: [2.0.0]
+author: server-owner
+description: "Blocks in-game commands that grant or change operator status. Console is never affected."
