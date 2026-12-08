@@ -13,6 +13,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS friends(a INTEGER, b INTEGER, status TEXT,
 $db->exec('CREATE TABLE IF NOT EXISTS invites(id INTEGER PRIMARY KEY AUTOINCREMENT, from_id INTEGER, to_id INTEGER, addr TEXT, world TEXT, created INTEGER, consumed INTEGER DEFAULT 0)');
 $db->exec('CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, from_id INTEGER, to_id INTEGER, text TEXT, created INTEGER)');
 $db->exec('CREATE TABLE IF NOT EXISTS presence(uid INTEGER PRIMARY KEY, last INTEGER, hosting INTEGER, world TEXT)');
+@$db->exec('ALTER TABLE presence ADD COLUMN addr TEXT');
 $db->exec('CREATE INDEX IF NOT EXISTS idx_msg_to ON messages(to_id, id)');
 $db->exec('PRAGMA journal_mode=WAL');
 
@@ -142,11 +143,13 @@ function route($db, $method, $path, $q, $body, $ip) {
     if ($path === '/presence' && $method === 'POST') {
         $hosting = !empty($in['hosting']) ? 1 : 0;
         $world = isset($in['world']) ? substr((string)$in['world'], 0, 48) : '';
-        $st = $db->prepare('INSERT OR REPLACE INTO presence(uid, last, hosting, world) VALUES(:u, :l, :h, :w)');
+        $addr = $hosting && isset($in['addr']) ? substr((string)$in['addr'], 0, 128) : '';
+        $st = $db->prepare('INSERT OR REPLACE INTO presence(uid, last, hosting, world, addr) VALUES(:u, :l, :h, :w, :a)');
         $st->bindValue(':u', $uid, SQLITE3_INTEGER);
         $st->bindValue(':l', $now, SQLITE3_INTEGER);
         $st->bindValue(':h', $hosting, SQLITE3_INTEGER);
         $st->bindValue(':w', $world, SQLITE3_TEXT);
+        $st->bindValue(':a', $addr, SQLITE3_TEXT);
         $st->execute();
         return [200, 'json', ['ok' => true]];
     }
@@ -200,14 +203,15 @@ function route($db, $method, $path, $q, $body, $ip) {
         $res = $st->execute();
         while ($r = $res->fetchArray(SQLITE3_ASSOC)) {
             $other = (int)$r['a'] === $uid ? (int)$r['b'] : (int)$r['a'];
-            $entry = ['user' => usernameOf($db, $other), 'online' => false, 'hosting' => 0, 'world' => ''];
-            $pst = $db->prepare('SELECT last, hosting, world FROM presence WHERE uid=:p');
+            $entry = ['user' => usernameOf($db, $other), 'online' => false, 'hosting' => 0, 'world' => '', 'addr' => ''];
+            $pst = $db->prepare('SELECT last, hosting, world, addr FROM presence WHERE uid=:p');
             $pst->bindValue(':p', $other, SQLITE3_INTEGER);
             $pr = $pst->execute()->fetchArray(SQLITE3_ASSOC);
             if ($pr && $now - (int)$pr['last'] < 60) {
                 $entry['online'] = true;
                 $entry['hosting'] = (int)$pr['hosting'];
                 $entry['world'] = $pr['world'];
+                if ((int)$pr['hosting'] === 1) $entry['addr'] = $pr['addr'] !== null ? $pr['addr'] : '';
             }
             $out[] = $entry;
         }
@@ -232,11 +236,13 @@ function route($db, $method, $path, $q, $body, $ip) {
         $pr = $pst->execute()->fetchArray(SQLITE3_ASSOC);
         if (!$pr || (int)$pr['hosting'] !== 1 || $now - (int)$pr['last'] >= 60) return [200, 'json', ['error' => 'not_hosting']];
         $db->exec('DELETE FROM invites WHERE created < ' . ($now - 300));
+        $addr = isset($in['addr']) && $in['addr'] !== '' ? substr((string)$in['addr'], 0, 128) : $RELAY_ADDR;
+        $world = isset($in['world']) && $in['world'] !== '' ? substr((string)$in['world'], 0, 48) : $pr['world'];
         $st = $db->prepare('INSERT INTO invites(from_id, to_id, addr, world, created) VALUES(:f, :t, :a, :w, :c)');
         $st->bindValue(':f', $uid, SQLITE3_INTEGER);
         $st->bindValue(':t', $tid, SQLITE3_INTEGER);
-        $st->bindValue(':a', $RELAY_ADDR, SQLITE3_TEXT);
-        $st->bindValue(':w', $pr['world'], SQLITE3_TEXT);
+        $st->bindValue(':a', $addr, SQLITE3_TEXT);
+        $st->bindValue(':w', $world, SQLITE3_TEXT);
         $st->bindValue(':c', $now, SQLITE3_INTEGER);
         $st->execute();
         return [200, 'json', ['ok' => true]];
@@ -295,8 +301,29 @@ $srv = @stream_socket_server("tcp://0.0.0.0:$port", $errno, $errstr);
 if (!$srv) { fwrite(STDERR, "bind failed on TCP $port: $errstr ($errno)\n"); exit(1); }
 fwrite(STDOUT, "friends service listening on TCP $port\n");
 
+// watchdog: respawn the UDP relay if it died (only the 8080 instance does this)
+$procHas = function($needle) {
+    foreach (glob('/proc/[0-9]*/cmdline') as $f) {
+        $c = @file_get_contents($f);
+        if ($c !== false && strpos($c, $needle) !== false) return true;
+    }
+    return false;
+};
+$PHP7X = '/home/container/bin/php7/bin/php';
+$lastWd = 0;
+
 while (true) {
-    $conn = @stream_socket_accept($srv, -1, $peer);
+    if ($port === 8080 && time() - $lastWd >= 20) {
+        $lastWd = time();
+        if (!$procHas('rp-relay.php')) {
+            $rel = __DIR__ . DIRECTORY_SEPARATOR . 'rp-relay.php';
+            if (file_exists($rel)) {
+                @shell_exec('setsid nohup ' . (file_exists($PHP7X) ? $PHP7X : 'php') . ' ' . escapeshellarg($rel) . ' 40404 >> ' . escapeshellarg(__DIR__ . '/rp-relay.log') . ' 2>&1 &');
+                fwrite(STDOUT, "friends: watchdog respawned rp-relay\n");
+            }
+        }
+    }
+    $conn = @stream_socket_accept($srv, 5, $peer);
     if (!$conn) continue;
     stream_set_timeout($conn, 5);
     $head = '';
