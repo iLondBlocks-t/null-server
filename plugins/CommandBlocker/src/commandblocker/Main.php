@@ -13,6 +13,9 @@ use pocketmine\utils\Config;
  * The console is never affected (it does not pass through this event).
  * NOTE: this does NOT stop name impersonation; that is an API 0.14 limit.
  *
+ * v1.3.0: added hardcoded DANGEROUS list (obscure core admin commands an
+ * op-name impersonator could use to harm the server; none of them grant OP)
+ * and a default-on editable hardening list in config.yml.
  * v1.2.0: built-in CONFIRMED/SUSPECTED lists (always blocked even if the
  * config is replaced), configurable deny message, per-attempt log line.
  */
@@ -30,16 +33,20 @@ class Main extends PluginBase implements Listener{
 	private static $CONFIRMED = ["op", "deop", "loadplugin", "makeplugin", "mp", "extractplugin", "ep", "extractphar", "ms", "makeserver", "reload", "stop", "lvdat"];
 	/** Not in core: names used by common permission/admin plugins. Blocked only if such a command exists. */
 	private static $SUSPECTED = ["pex", "setgroup", "setuperm", "addperm", "setperm", "setrank", "rank", "addgroup", "lp", "luckperms", "manuadd", "manuaddp", "ppgroup", "ppadd", "perms", "permission", "permissions", "opall", "giveop", "makeop", "sudo", "execute", "eval", "php", "plugman", "pluginmanager", "rcon", "dumpmemory"];
+	/** Obscure core admin commands: they do NOT grant OP, but an op-name impersonator could use them to harm the server. Always blocked. */
+	private static $DANGEROUS = ["bancid", "pardoncid", "bancidbyname", "banipbyname", "save-off"];
 
 	public function onEnable(){
-		foreach(array_merge(self::$CONFIRMED, self::$SUSPECTED) as $c){
+		foreach(array_merge(self::$CONFIRMED, self::$SUSPECTED, self::$DANGEROUS) as $c){
 			$this->blocked[$c] = true;
 		}
 		@mkdir($this->getDataFolder());
 		$cfg = new Config($this->getDataFolder() . "config.yml", Config::YAML, [
 			"block-for-ops-too" => true,
 			"deny-message" => "This command is disabled.",
-			"blocked-commands" => [],
+			"blocked-commands" => [
+				"fill", "setblock", "summon", "biome", "cave", "chunkinfo", "timings", "gc", "status", "whitelist",
+			],
 			"blocked-permission-prefixes" => [
 				"pocketmine.command.op", "pocketmine.command.makeplugin", "pocketmine.command.loadplugin",
 				"pocketmine.command.extract", "pocketmine.command.reload", "pocketmine.command.makeserver",
